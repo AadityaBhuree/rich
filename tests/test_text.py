@@ -1124,3 +1124,20 @@ def test_soft_wrap_styled() -> None:
     # Background is reset before \n
     expected = "\x1b[34;47msoft wrap is on\x1b[0m\nNext line\n"
     assert output == expected
+
+
+def test_pad_negative_count_noop():
+    text = Text("abc")
+    text.stylize("red", 0, 3)
+
+    text.pad_left(-1)
+    assert text.plain == "abc"
+    assert text._spans == [Span(0, 3, "red")]
+
+    text.pad(-2)
+    assert text.plain == "abc"
+    assert text._spans == [Span(0, 3, "red")]
+
+    text.pad_right(-3)
+    assert text.plain == "abc"
+    assert text._spans == [Span(0, 3, "red")]
